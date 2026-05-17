@@ -1,0 +1,408 @@
+{
+  "info": {
+    "_postman_id": "4f81e2c4-77e6-4dd6-a859-8682f864d7ac",
+    "name": "My Collection de Videojuegos Helena",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54931722",
+    "_collection_link": "https://go.postman.co/collection/54931722-4f81e2c4-77e6-4dd6-a859-8682f864d7ac?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  { \"titulo\": \"Elden Ring\", \"genero\": \"RPG\", \"anioLanzamiento\": 2022, \"precio\": 59.99 },\n  { \"titulo\": \"Dead Stranding\", \"genero\": \"Accion\", \"anioLanzamiento\": 2019, \"precio\": 39.99 },\n  { \"titulo\": \"Uncharted 4\", \"genero\": \"Aventura\", \"anioLanzamiento\": 2016, \"precio\": 19.99 },\n  { \"titulo\": \"The Last of Us Part I\", \"genero\": \"Aventura\", \"anioLanzamiento\": 2022, \"precio\": 69.99 },\n  { \"titulo\": \"Bloodborne\", \"genero\": \"RPG\", \"anioLanzamiento\": 2015, \"precio\": 19.99 },\n  { \"titulo\": \"God of War\", \"genero\": \"Accion\", \"anioLanzamiento\": 2018, \"precio\": 29.99 },\n  { \"titulo\": \"The Witcher 3\", \"genero\": \"RPG\", \"anioLanzamiento\": 2015, \"precio\": 24.99 },\n  { \"titulo\": \"Dark Souls III\", \"genero\": \"RPG\", \"anioLanzamiento\": 2016, \"precio\": 44.99 },\n  { \"titulo\": \"Resident Evil 4 Remake\", \"genero\": \"Accion\", \"anioLanzamiento\": 2023, \"precio\": 49.99 },\n  { \"titulo\": \"The Legend of Zelda: Breath of the Wild\", \"genero\": \"Aventura\", \"anioLanzamiento\": 2017, \"precio\": 59.99 },\n  { \"titulo\": \"Kittens Game\", \"genero\": \"Estrategia\", \"anioLanzamiento\": 2014, \"precio\": 2.99 },\n  {\"titulo\": \"Club Penguin\",\"genero\": \"MMORPG\",\"anioLanzamiento\": 2005,\"precio\": 0},\n  { \"titulo\": \"Hollow Knight\", \"genero\": \"Metroidvania\", \"anioLanzamiento\": 2017, \"precio\": 14.99 },\n  { \"titulo\": \"Red Dead Redemption 2\", \"genero\": \"Aventura\", \"anioLanzamiento\": 2018, \"precio\": 59.99 },\n  { \"titulo\": \"Cyberpunk 2077\", \"genero\": \"RPG\", \"anioLanzamiento\": 2020, \"precio\": 29.99 },\n  { \"titulo\": \"Minecraft\", \"genero\": \"Sandbox\", \"anioLanzamiento\": 2011, \"precio\": 29.99 },\n  { \"titulo\": \"Hades\", \"genero\": \"Roguelike\", \"anioLanzamiento\": 2020, \"precio\": 24.99 },\n  { \"titulo\": \"Stardew Valley\", \"genero\": \"Simulacion\", \"anioLanzamiento\": 2016, \"precio\": 13.99 },\n  { \"titulo\": \"Persona 5 Royal\", \"genero\": \"RPG\", \"anioLanzamiento\": 2019, \"precio\": 39.99 },\n  { \"titulo\": \"Sekiro: Shadows Die Twice\", \"genero\": \"Accion\", \"anioLanzamiento\": 2019, \"precio\": 59.99 }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos/carga-inicial",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos",
+            "carga-inicial"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "0. GET",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "1. GET - Paginación básica (Página 1 de 5)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?size=5&page=0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "size",
+              "value": "5"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET - Filtro por Título (Contiene 'Valley')",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?titulo=Valley",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "Valley"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. GET - Ordenados por Año (Más recientes primero)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?sortBy=anioLanzamiento&direction=desc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "sortBy",
+              "value": "anioLanzamiento"
+            },
+            {
+              "key": "direction",
+              "value": "desc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. GET - Chollos (Precio máximo 15€)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?precioMax=15.0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "precioMax",
+              "value": "15.0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. GET - Solo RPGs paginados de 3 en 3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?genero=RPG&size=3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "genero",
+              "value": "RPG"
+            },
+            {
+              "key": "size",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. GET - Buscar juegos que contienen 'The",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?titulo=The",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "The"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. GET - Ordenados por Año (Más antiguos primero)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?sortBy=anioLanzamiento&direction=asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "sortBy",
+              "value": "anioLanzamiento"
+            },
+            {
+              "key": "direction",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. GET - Acción por menos de 45€ (Ordenados por precio)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?genero=Accion&precioMax=45.0&sortBy=precio&direction=asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "genero",
+              "value": "Accion"
+            },
+            {
+              "key": "precioMax",
+              "value": "45.0"
+            },
+            {
+              "key": "sortBy",
+              "value": "precio"
+            },
+            {
+              "key": "direction",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. GET - Triple Filtro (Contiene 'R' + RPG + Max 65€)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?titulo=R&genero=RPG&precioMax=65.0&size=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "R"
+            },
+            {
+              "key": "genero",
+              "value": "RPG"
+            },
+            {
+              "key": "precioMax",
+              "value": "65.0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. GET - Navegación directa a la Página 3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/videojuegos?size=4&page=3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "videojuegos"
+          ],
+          "query": [
+            {
+              "key": "size",
+              "value": "4"
+            },
+            {
+              "key": "page",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
